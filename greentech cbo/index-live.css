@@ -1,0 +1,37 @@
+/* GreenTech Mazingira: pop-up card, event butterfly and live sponsors/events (index-live.css).
+   Same colours and fonts as index.css. Nothing here changes the look of the existing page. */
+
+/* live sponsor cards (they replace the three "your organisation" cards once the admin adds sponsors) */
+.sponsor.live{border:1px solid rgba(19,32,25,.3);background:rgba(255,255,255,.4);display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.sponsor.live img{max-width:160px;max-height:72px;object-fit:contain;margin:0 0 .6rem}
+.sponsor.live p{margin:0 0 .4rem}
+.sponsor.live .small{font-size:.9rem;opacity:.85}
+.sponsor.live .btn{margin-top:.5rem}
+
+/* pop-up card: a sponsor, or the next event */
+#adcard{position:fixed;z-index:22;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100% - 28px));
+  padding:20px 22px 16px;background:rgba(6,18,18,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(244,183,64,.5);border-radius:4px 26px;
+  box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}
+#adcard.show{opacity:1;transform:none}
+#adcard .where{margin:0 0 .3rem}
+#adcard h3{font-size:1.3rem;margin-bottom:.3rem;padding-right:28px}
+#adcard p{font-size:.93rem;margin:0 0 .8rem}
+#adcard img{display:block;max-width:100%;max-height:90px;margin:0 0 10px;border-radius:8px;object-fit:contain}
+#adcard .bar{position:absolute;left:22px;right:22px;bottom:0;height:3px;border-radius:3px;background:var(--sun);transform-origin:left;opacity:.8}
+.card-x{position:absolute;top:8px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--mist);font-size:1.4rem;line-height:1;cursor:pointer}
+@media (max-width:640px){#adcard{left:14px;right:14px;width:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
+
+/* the butterfly that wanders over the page. Tap it to see the next event. */
+#bfly{position:fixed;z-index:18;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;padding:0;border:0;background:transparent;cursor:pointer;opacity:0;transition:opacity 1.2s;will-change:transform;-webkit-tap-highlight-color:transparent}
+#bfly.on{opacity:1}
+#bfly svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 5px rgba(0,0,0,.35))}
+#bfly .wing{transform-origin:50px 50px;animation:flap .2s ease-in-out infinite alternate}
+#bfly .wing.b{animation-delay:-.05s}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.16)}}
+#bfly.rest .wing{animation-duration:1.4s}
+#bflycard{position:fixed;z-index:23;width:min(310px,calc(100% - 28px));padding:18px 20px 14px;background:rgba(6,18,18,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(244,183,64,.55);border-radius:4px 26px;box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .3s,transform .3s}
+#bflycard.show{opacity:1;transform:none}
+#bflycard h3{font-size:1.2rem;margin-bottom:.2rem;padding-right:28px}
+#bflycard p{font-size:.92rem;margin:0 0 .7rem}
+#bflycard .when{color:var(--sun);font-weight:700;margin-bottom:.2rem}
+@media (prefers-reduced-motion:reduce){#bfly .wing{animation-duration:1.6s}#adcard,#bflycard{transition:none}}

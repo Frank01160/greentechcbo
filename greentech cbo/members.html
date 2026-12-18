@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Members' field notebook | GreenTech Mazingira CBO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Members of GreenTech Mazingira CBO record each activity here: trees planted, people present, money used and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;500;700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="members.css">
+</head>
+<body class="locked">
+
+<!-- BACKGROUND: wooden desk, window light, drifting leaf shadows and a butterfly (all drawn by members.js) -->
+<div id="desk" aria-hidden="true"></div>
+<div id="shade" aria-hidden="true"></div>
+<div id="light" aria-hidden="true"></div>
+<svg id="bfly" viewBox="0 0 40 30" aria-hidden="true"><g class="wl"><path d="M20 15C14 2 3 1 2 8c-1 7 8 9 18 7z" fill="#e8892a"/><path d="M20 15C12 20 6 28 12 29c6 1 8-8 8-14z" fill="#c9661a"/></g><g class="wr"><path d="M20 15C26 2 37 1 38 8c1 7-8 9-18 7z" fill="#e8892a"/><path d="M20 15C28 20 34 28 28 29c-6 1-8-8-8-14z" fill="#c9661a"/></g><ellipse cx="20" cy="16" rx="1.4" ry="7" fill="#2a1a0c"/></svg>
+
+<!-- TOP MENU: links to every page. Add a new page here when it exists. -->
+<header class="top">
+  <a class="brand" href="index.html"><strong>GreenTech Mazingira CBO</strong><span>Members' field notebook</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="members.html" aria-current="page">Members</a>
+    <a href="index.html#events">Events</a>
+    <a href="index.html#sponsors">Sponsors</a>
+    <a class="pill" href="index.html#donate">Donate</a>
+  </nav>
+</header>
+
+<!-- THE NOTEBOOK (shown after the password is accepted) -->
+<main id="app" hidden>
+  <section class="tray-wrap" aria-label="Progress">
+    <svg id="tray" viewBox="0 0 600 130" role="img" aria-label="Seedling tray. Each seedling grows as you finish a page."></svg>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section class="notebook">
+    <div class="spine" aria-hidden="true"></div>
+    <div class="book" id="book"></div>
+  </section>
+
+  <nav class="pager" aria-label="Notebook pages">
+    <button type="button" id="back" class="btn ghost">Back</button>
+    <span id="step" class="step"></span>
+    <button type="button" id="next" class="btn">Next page</button>
+  </nav>
+</main>
+
+<!-- THE STAMP: shown after submitting -->
+<section id="done" hidden aria-live="polite">
+  <div class="slip">
+    <div class="stamp" aria-hidden="true"><b>RECEIVED</b><span>GreenTech Mazingira CBO</span><i id="stampdate"></i></div>
+    <h2 id="done-title">Thank you</h2>
+    <p id="done-text"></p>
+    <div class="row">
+      <button type="button" id="again" class="btn">Fill another activity</button>
+      <a class="btn ghost" href="index.html">Back home</a>
+    </div>
+  </div>
+</section>
+
+<!-- THE PASSWORD DOOR -->
+<section id="gate" aria-label="Members only">
+  <div class="door" id="door">
+    <canvas id="doorwood" aria-hidden="true"></canvas>
+    <div class="strap s1"></div><div class="strap s2"></div>
+    <div class="plate">
+      <svg class="lock" id="lock" viewBox="0 0 60 80" aria-hidden="true"><path class="shackle" d="M14 38V24a16 16 0 0 1 32 0v14" fill="none" stroke="#c9ccd0" stroke-width="7" stroke-linecap="round"/><rect x="6" y="36" width="48" height="38" rx="7" fill="url(#brass)"/><defs><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d27a"/><stop offset=".5" stop-color="#b98a2a"/><stop offset="1" stop-color="#7a5513"/></linearGradient></defs><circle cx="30" cy="52" r="5" fill="#3b2a0b"/><rect x="28" y="54" width="4" height="12" rx="2" fill="#3b2a0b"/></svg>
+      <h1>Members only</h1>
+      <p>Enter the group password to open the field notebook.</p>
+      <form id="gate-form" autocomplete="off">
+        <label class="sr" for="pw">Password</label>
+        <input id="pw" type="password" placeholder="Password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        <button class="btn" type="submit">Unlock</button>
+      </form>
+      <p id="gate-msg" class="gate-msg" role="alert"></p>
+      <p class="small">No password? Ask your group leader, or message us on <a href="https://wa.me/254705455312" target="_blank" rel="noopener">WhatsApp 0705455312</a>.</p>
+    </div>
+  </div>
+</section>
+
+<noscript><p class="nojs">This page needs JavaScript. Please turn it on, or send your report on WhatsApp at 0705455312.</p></noscript>
+
+<!-- Firebase (loads the shared database). If these two lines are blocked, the page still works in offline mode. -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="form-default.js"></script>
+<script src="members.js"></script>
+</body>
+</html>

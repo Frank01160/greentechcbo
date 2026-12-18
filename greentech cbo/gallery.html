@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photo sea | GreenTech Mazingira CBO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Dive under the sea and tap glass bubbles to open photos from GreenTech Mazingira CBO in Nyeri, Kenya. Call 0705455312.">
+<meta property="og:title" content="Photo sea | GreenTech Mazingira CBO">
+<meta property="og:description" content="Swim past coral, kelp, an underwater river and volcanoes. Every bubble holds one of our photos.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body class="opening">
+<canvas id="world" aria-hidden="true"></canvas>
+
+<!-- TOP MENU: links to every page. Add a new page here when it exists. -->
+<header class="top">
+  <a class="brand" href="index.html"><strong>GreenTech Mazingira CBO</strong><span>Growing trees together in Nyeri</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="gallery.html" aria-current="page">Gallery</a>
+    <a href="members.html">Members</a>
+    <a href="index.html#events">Events</a>
+    <a href="index.html#sponsors">Sponsors</a>
+    <a class="pill" href="index.html#donate">Donate</a>
+  </nav>
+</header>
+
+<!-- the tall area you scroll through; scrolling swims you forward -->
+<main id="walk" aria-label="Photo sea. Scroll to swim forward and tap a bubble to open a photo."></main>
+
+<div id="boot">Diving in&hellip;</div>
+
+<section id="intro" aria-label="Welcome to the photo sea">
+  <p class="kicker">Our photos</p>
+  <h1>The photo sea</h1>
+  <p>Dive in. Every glass bubble holds a photo from our planting days, clean-ups and school visits. Swim past coral and kelp, over an underwater river and between volcanoes.</p>
+  <p class="how"><b>Scroll</b> to swim <span>&middot;</span> <b>Tap a bubble</b> to open the photo</p>
+</section>
+
+<aside id="zone" aria-live="polite">
+  <div class="kicker">Photo sea</div>
+  <h2>Just below the surface</h2>
+  <p>Sunlight ripples overhead.</p>
+</aside>
+
+<nav id="dial" aria-label="Jump to a place in the sea"><i aria-hidden="true"></i></nav>
+
+<button id="albums-btn" aria-expanded="false" aria-controls="drawer">All albums</button>
+<aside id="drawer" aria-label="All albums"></aside>
+
+<!-- pop-up card: a sponsor, or the next event -->
+<aside id="ad" hidden aria-label="Featured"></aside>
+
+<!-- one photo, large -->
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <figure>
+    <div id="v-img" role="img" aria-label="Photo"><span class="miss">Photo coming soon<br><small>Add this picture in the images/gallery folder on GitHub or in the Google Drive folder.</small></span></div>
+    <figcaption>
+      <h3 id="v-title"></h3>
+      <p id="v-meta"></p>
+      <p id="v-cap" class="cap"></p>
+      <div class="v-row"><span id="v-count"></span><button id="v-share">Copy link</button></div>
+    </figcaption>
+    <button id="v-prev" class="nav-btn prev" aria-label="Previous photo">&lsaquo;</button>
+    <button id="v-next" class="nav-btn next" aria-label="Next photo">&rsaquo;</button>
+    <button id="v-x" class="x close" aria-label="Close photo">Close</button>
+  </figure>
+</div>
+
+<section id="finale" aria-label="End of the dive">
+  <h2>Back to the light</h2>
+  <p>Photos show the work. Planting and caring for trees is the work. Come and be in the next picture.</p>
+  <div class="row">
+    <a class="btn" href="https://wa.me/254705455312?text=Hello%2C%20I%20would%20like%20to%20join%20GreenTech%20Mazingira%20CBO." target="_blank" rel="noopener">Join our group</a>
+    <a class="btn ghost" href="https://wa.me/254705455312?text=Hello%20GreenTech%20Mazingira%20CBO%2C%20I%20would%20like%20to%20donate%20a%20tree." target="_blank" rel="noopener">Donate a tree</a>
+    <a class="btn ghost" href="index.html">Back home</a>
+  </div>
+</section>
+
+<a class="float" href="https://wa.me/254705455312?text=Hello%2C%20I%20would%20like%20to%20join%20GreenTech%20Mazingira%20CBO." target="_blank" rel="noopener">Join club</a>
+<noscript><p class="nojs">This gallery needs JavaScript. Please turn it on, or message us on WhatsApp at 0705455312.</p></noscript>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="photos.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

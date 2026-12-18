@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // CHANGE THIS to the admin's email (the same one you add under Authentication > Users).
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'ADMIN@EMAIL';
+    }
+
+    // Reports from the members page: anyone can send one, only the admin can read or change them.
+    match /submissions/{id} {
+      allow create: if request.resource.data.keys().size() < 60;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // One tiny record per tap on a sponsor, pop-up or butterfly. Anyone can add, only the admin can read.
+    match /clicks/{id} {
+      allow create: if request.resource.data.keys().size() < 8;
+      allow read, delete: if isAdmin();
+    }
+
+    // Shown to everyone on the website, changed only by the admin.
+    match /events/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /sponsors/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /config/{doc}  { allow read: if true; allow write: if isAdmin(); }
+
+    // The member list is private.
+    match /members/{id}  { allow read, write: if isAdmin(); }
+
+    // Everything else is closed.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
